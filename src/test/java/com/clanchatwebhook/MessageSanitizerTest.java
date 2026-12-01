@@ -36,6 +36,15 @@ public class MessageSanitizerTest {
     }
 
     @Test
+    public void testSanitize_petSwitch() {
+        String input = "<int_p1=0>Timebrawler has a funny feeling like <switch,int_p1,he's,she's,they're> being followed: Beef at 20 kills from Brutus.";
+        String expected = "Timebrawler has a funny feeling like he's being followed: Beef at 20 kills from Brutus.";
+
+        assertEquals(expected, MessageSanitizer.sanitize(input, ChatMessageType.CLAN_MESSAGE));
+        assertEquals(expected.replace("he's", "she's"), MessageSanitizer.sanitize(input.replace("=0>", "=1>"), ChatMessageType.CLAN_MESSAGE));
+    }
+
+    @Test
     public void testSanitize_playerChatKeepsTags() {
         String input = "<lt>int_0=5<gt>hello";
         String expected = "<int_0=5>hello";
